@@ -6,9 +6,10 @@ Every model is compared against a simple baseline, and all numbers below come fr
 | # | Project | Task | Key result |
 |---|---|---|---|
 | 01 | [California Housing Price Prediction](01_california_housing/california_housing.ipynb) | Regression | Random Forest R² = 0.805, RMSE 32% lower than Linear Regression |
+| 02 | [CIFAR-10 Image Classifier (CNN)](02_cifar10_cnn/cifar10_cnn.ipynb) | Image classification | CNN 86.8% test accuracy vs 48.7% for a fully connected ANN, with 3× fewer parameters |
 | 04 | [Real-Time Object Detection on Video (YOLOv8)](04_yolo_object_detection/yolo_object_detection.ipynb) | Object detection | Test mAP@0.5 = 0.965 on 4 wildlife classes, 42 FPS video processing |
 
-More projects (a CIFAR-10 CNN and an LSTM weather forecaster) will be added here.
+More projects (an LSTM weather forecaster) will be added here.
 
 ---
 
@@ -26,6 +27,27 @@ Predicts the median house value of California census districts from 8 features, 
 The Random Forest wins because house prices depend on location and income in non-linear ways that a straight-line model can't capture.
 
 **Stack:** Scikit-learn · TensorFlow/Keras · Pandas · Matplotlib
+
+---
+
+## 02 · CIFAR-10 Image Classifier (CNN)
+
+Classifies 32×32 colour images into 10 classes (airplane, car, bird, cat, deer, dog, frog, horse, ship, truck), and shows why convolutions beat a plain fully connected network on images.
+
+| Model | Test accuracy | Parameters |
+|---|---|---|
+| Fully connected ANN (baseline) | 48.7% | 1,707,274 |
+| **CNN** | **86.8%** | **552,426** |
+
+**CNN design:** three convolutional blocks (32 → 64 → 128 filters) with batch normalisation, max pooling and dropout, plus on-the-fly data augmentation (random flips, shifts and zooms). It reaches much higher accuracy with about a third of the ANN's parameters, because the same small filters are reused across the whole image.
+
+**Where it goes wrong:** most mistakes are between look-alike animals, mainly dog ↔ cat (195 test images between them). The model also over-predicts *frog* (frog recall 0.96 but precision 0.76). Vehicles are rarely confused with animals.
+
+| Training curves | Confusion matrix |
+|---|---|
+| ![curves](02_cifar10_cnn/figures/training_curves.png) | ![confusion](02_cifar10_cnn/figures/confusion_matrix.png) |
+
+**Stack:** TensorFlow/Keras · Scikit-learn · NumPy · Matplotlib
 
 ---
 
@@ -68,7 +90,7 @@ On this Apple M4 CPU, though, it was **slower** than PyTorch, which uses Apple's
 ## Run a notebook
 
 ```bash
-cd 04_yolo_object_detection        # or 01_california_housing
+cd 04_yolo_object_detection        # or any other project folder
 pip install -r requirements.txt
 jupyter notebook
 ```
