@@ -1,0 +1,10 @@
+# data, runs and large artefacts are recreated by the notebooks
+datasets/
+runs/
+*.pt
+*.onnx
+outputs/
+models/
+.ipynb_checkpoints/
+.DS_Store
+__pycache__/
